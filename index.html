@@ -33,13 +33,14 @@
     padding: 0.75rem 2rem;          /* vertical/horizontal padding */
     text-align: center;             /* centers text */
     font-weight: bold;
-    color: #1b0707;                
+    color: #ffffff;
     border-radius: 0.5rem;
     box-shadow: 0 10px 15px rgba(0,0,0,0.2);
     overflow: hidden;
     transform: translateX(0);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     font-size: 1.5rem;              /* base size */
+    border: 1px solid #ffffff;
 }
 
 /* Hover effects */
@@ -64,10 +65,15 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: linear-gradient(to right, rgba(59, 130, 246, 1), rgba(0, 255, 255, 1));
+    background-image: linear-gradient(to right, #00f260, #0575e6);
     border-radius: 0.5rem;
     transition: opacity 0.2s ease-in-out;
-    z-index: -1; 
+    z-index: -1;
+    opacity: 0.5;
+}
+
+.btn:hover .btn-bg-gradient {
+    opacity: 0.7;
 }
 
         /* Style to remove default list item styling */
@@ -124,6 +130,12 @@
         <!-- Right Buttons Container -->
         <ul class="list-none absolute right-48 top-1/2 -translate-y-1/2 flex flex-col items-center space-y-12 z-20">
             <!-- Right Button 1 (Top) -->
+            <li>
+                <a href="https://studio--picstore-bs2qe.us-central1.hosted.app/" target="_blank" class="btn">
+                    <div class="btn-bg-gradient"></div>
+                    Ai art critic
+                </a>
+            </li>
             <li>
                 <a href="wordMap/redditWordMap.html" class="btn">
                     <div class="btn-bg-gradient"></div>
@@ -207,14 +219,14 @@
             scene.add(ambientLight);
 
             // Added a subtle hemisphere light to provide some fill light from above
-            const hemisphereLight = new THREE.HemisphereLight(0x00ffff, 0xff00ff, 2.5);
+            const hemisphereLight = new THREE.HemisphereLight(0x4040ff, 0x404040, 1.5);
             scene.add(hemisphereLight);
 
-            const cyanPointLight = new THREE.PointLight(0x00ffff, 3.0, 10);
-            cyanPointLight.position.set(0, 0.5, 2); // Moved slightly forward for a more dynamic highlight
-            scene.add(cyanPointLight);
+            const redPointLight = new THREE.PointLight(0xff0000, 1.5, 10);
+            redPointLight.position.set(0, 0.5, 2); // Moved slightly forward for a more dynamic highlight
+            scene.add(redPointLight);
 
-            const bluePointLight = new THREE.PointLight(0xff0000, 2, 2);
+            const bluePointLight = new THREE.PointLight(0x0000ff, 2, 2);
             bluePointLight.position.set(-2, 2, 2);
             scene.add(bluePointLight);
 
@@ -231,7 +243,7 @@
                         color: 0xcccccc, // Lighter gray to show more detail
                         roughness: 0.3, // Lower roughness for a shinier, more reflective surface
                         metalness: 0.9, // Higher metalness for a more metallic sheen
-                        emissive: 0x002222, // Subtle cyan emissive glow
+                        emissive: 0x220000, // Subtle red emissive glow
                         emissiveIntensity: 0.5
                     });
 
@@ -342,6 +354,3 @@
 </body>
 
 </html>
-
-
-
